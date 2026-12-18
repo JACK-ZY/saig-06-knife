@@ -1,0 +1,152 @@
+第 06 题 · 场景定位训练来源与变更
+基础权重 Tinylens D-FINE Nano, Apache 2.0, https://huggingface.co/tinylens/weapon-detector-small
+本地将下列部分数据转换为统一框标注，缩放、增强并在基础权重上微调，导出 ONNX。新增场景权重依 CC BY-SA 4.0 分享，保留既有模型许可。
+ARI-DaSCI / Universidad de Granada · OD-WeaponDetection，130 张相机摆拍及其标注
+https://github.com/ari-dasci/OD-WeaponDetection · https://creativecommons.org/licenses/by-sa/4.0/
+Simuletic · CCTV Knife Detection Dataset，114 张合成画面，使用以下固定版本
+https://huggingface.co/datasets/Simuletic/cctv-knife-detection-dataset/tree/5ed56624fc6d482dec02100710345e4eaa0795f5
+https://creativecommons.org/licenses/by/4.0/
+# COCO train2017 授权照片署名
+
+[COCO 图像与标注](https://cocodataset.org/#download) · [CC BY 2.0 图片](https://creativecommons.org/licenses/by/2.0/) · [CC BY 4.0 标注](https://creativecommons.org/licenses/by/4.0/)。原图下载自官方存储。许可按 COCO train2017 声明 ID 4，署名和标题来自 Flickr oEmbed，原始磁盘图片字节未经变更。标注提取第 49 类，像素坐标转换为两角。仅作本机训练补充。
+
+- [images/000000101806.jpg](https://flickr.com/photos/48913243@N00/4990208517/) · @mikepick · David Wright with eyes on the ball
+- [images/000000084800.jpg](https://flickr.com/photos/5wa/9508070271/) · Fifth World Art · #Mazzaros: Cannoli Cake has been iced!
+- [images/000000319933.jpg](https://flickr.com/photos/rob-young/2596923869/) · Rob Young · Krispy Kreme Doughnuts @ Excalibur Hotel, Las Vegas
+- [images/000000469203.jpg](https://flickr.com/photos/12394349@N06/8334480228/) · Bryn Pinzgauer · Wedding: Cutting the cake
+- [images/000000581198.jpg](https://flickr.com/photos/martin_thomas/8694081548/) · humbert15 · Cake-cutting Daisy
+- [images/000000073620.jpg](https://flickr.com/photos/us_mission_canada/7556390508/) · U.S. Embassy and Consulates in Canada · 4th of July in Calgary
+- [images/000000239331.jpg](https://flickr.com/photos/usaghumphreys/8160459516/) · USAG-Humphreys · ACS “Fun & Easy Korean Cooking Class” – U.S.Army Garrison Humphreys – 31 October 2012
+- [images/000000228256.jpg](https://flickr.com/photos/ericrayner/10032005555/) · eric.rayner@btinternet.com · Cider 1
+- [images/000000229896.jpg](https://flickr.com/photos/kentuckyguard/9254914521/) · Kentuckyguard · 20130709_Z_EJ272_0030
+- [images/000000046385.jpg](https://flickr.com/photos/basykes/8483921185/) · basykes · P1280666
+- [images/000000341621.jpg](https://flickr.com/photos/usdagov/6277263196/) · USDAgov · 20111019-FNS-RBN-1687
+- [images/000000286583.jpg](https://flickr.com/photos/unsound_media/5953340548/) · Unsound Media · Umbrella boulevard
+- [images/000000250917.jpg](https://flickr.com/photos/bettyx1138/2503852304/) · bettyx1138 · cellphone time
+- [images/000000549299.jpg](https://flickr.com/photos/pascalmaramis/7408934712/) · Pascal Maramis · Umbrella March 2012
+- [images/000000382999.jpg](https://flickr.com/photos/79055302@N03/7244610102/) · shadbushcollective · IMG_0306
+- [images/000000060623.jpg](https://flickr.com/photos/stevendepolo/6113512699/) · stevendepolo · Qiqi Birthday Dinner Mangiamo's August 22, 20113
+- [images/000000352019.jpg](https://flickr.com/photos/fire_up_the_quattro/8599277972/) · Firing up the quattro.... · 12036 - MX60BVB
+- [images/000000499799.jpg](https://flickr.com/photos/rayboy251963/9436647297/) · RAY TYLER IMAGES · HEREFORDSHIRE COUNTRY FAIR
+- [images/000000539596.jpg](https://flickr.com/photos/honeyroastd/6959643966/) · LindsayT... · Danica et al. Plating Cake
+- [images/000000074835.jpg](https://flickr.com/photos/cayobo/8606574429/) · Life’s a breeze in the Florida Keys · 01
+- [images/000000214873.jpg](https://flickr.com/photos/navcent/10113183944/) · U.S. Naval Forces Central Command/U.S. Fifth Fleet · USS CARTER HALL (LSD 50)_131001-N-NB538-256
+- [images/000000072866.jpg](https://flickr.com/photos/slgc/8517000670/) · slgckgc · Cutting the Cake
+- [images/000000191338.jpg](https://flickr.com/photos/futureshape/4342062184/) · futureshape · Sylwia cutting sushi
+- [images/000000580668.jpg](https://flickr.com/photos/faceme/9626235495/) · FaceMePLS · Lissabon
+- [images/000000132954.jpg](https://flickr.com/photos/futureshape/7670142550/) · futureshape · London 2012 Olympics - Women's Cycling Road Race
+- [images/000000537698.jpg](https://flickr.com/photos/jwood601/7066487835/) · jwood601 · IMG_9538
+- [images/000000560526.jpg](https://flickr.com/photos/opiado/3723329293/) · opiado · Tama Sandwich
+- [images/000000367869.jpg](https://flickr.com/photos/awnisalan/1025891810/) · awnisALAN · Untitled
+- [images/000000459721.jpg](https://flickr.com/photos/evoflash/8736712116/) · Evoflash · Vicky and Mike's Wedding
+- [images/000000117403.jpg](https://flickr.com/photos/mutiafricatrek/4448297775/) · Muti Africa Trek 2010 · Claudio Parodi, snowboard champion, sostiene Muti Onlus
+- [images/000000410810.jpg](https://flickr.com/photos/carat-clwp/9180509255/) · Cooperation Afloat Readiness and Training (CARAT)  · 130628-N-YU482-164
+- [images/000000052320.jpg](https://flickr.com/photos/happenstancephotos/3574408098/) · portmanteaus · Bird Scissors
+- [images/000000258472.jpg](https://flickr.com/photos/45909111@N00/4736162354/) · Gwydion M. Williams · 2010_05_150312
+- [images/000000320059.jpg](https://flickr.com/photos/ericrayner/10032014526/) · eric.rayner@btinternet.com · Cider 3
+- [images/000000511988.jpg](https://flickr.com/photos/edrost88/8567976060/) · EDrost88 · Cleveland, Ohio St. Patrick's Day Parade Police Motorcycles
+- [images/000000480587.jpg](https://flickr.com/photos/beggs/25946421/) · beggs · IMG_6418
+- [images/000000208880.jpg](https://flickr.com/photos/neeta_lind/5538996198/) · Neeta Lind · IMG_5103
+- [images/000000035974.jpg](https://flickr.com/photos/rhythmstrip/2851954376/) · Edwin Martinez1 · US Open 2008 212
+- [images/000000362722.jpg](https://flickr.com/photos/16179216@N07/7976675617/) · Sir Hectimere · Lynn From Eastbourne
+- [images/000000154329.jpg](https://flickr.com/photos/stevethephotographer/2668004769/) · Steve Paluch · Corey Hart
+- [images/000000087554.jpg](https://flickr.com/photos/90899524@N00/5316433760/) · remove · 551960_Montrose Beach Jetty, Chicago, IL
+- [images/000000086611.jpg](https://flickr.com/photos/jkwerner2/5328272049/) · jkwerner2 · P1080570
+- [images/000000269253.jpg](https://flickr.com/photos/brianfelix/5406194996/) · brianfelix · UMBRELLA FIXER
+- [images/000000247416.jpg](https://flickr.com/photos/tomhead/8703746407/) · Tom Head · The Cake
+- [images/000000372404.jpg](https://flickr.com/photos/evmaroon/2747444776/) · EvinDC · Should we cut the cake...or a PERSON?
+- [images/000000580185.jpg](https://flickr.com/photos/infrogmation/6920729779/) · Infrogmation · Fat Tuesday 2012 Trucks 5
+- [images/000000005961.jpg](https://flickr.com/photos/csoehner/6636460457/) · Catherine Soehner · The world's best sandwich.
+- [images/000000303520.jpg](https://flickr.com/photos/donotlick/5551522861/) · DoNotLick · Laura Cuts Cake
+- [images/000000538163.jpg](https://flickr.com/photos/glutnix/6053231/) · Glutnix · Cut the Cake!
+- [images/000000349414.jpg](https://flickr.com/photos/99943078@N00/3816610390/) · machiya · Doug with knife and cake
+- [images/000000445745.jpg](https://flickr.com/photos/aenigmates/7641762064/) · aenigmatēs · Winter warmers: apple crumble
+- [images/000000200476.jpg](https://flickr.com/photos/aphid00/7277445844/) · Dave Sizer · Angels @ Mariners 5/25/12
+- [images/000000240285.jpg](https://flickr.com/photos/57811430@N08/8076349576/) · RubyDW · Cool Whip Frosting Everyday Occasions
+- [images/000000031187.jpg](https://flickr.com/photos/edenpictures/6811599186/) · edenpictures · Cutting the Cake I
+- [images/000000133634.jpg](https://flickr.com/photos/edenpictures/6886115962/) · edenpictures · Eden & Kara at B&H Dairy
+- [images/000000152711.jpg](https://flickr.com/photos/special-fx/6802736606/) · Highway Patrol Images · MD 202 and RTA truck
+- [images/000000055221.jpg](https://flickr.com/photos/craigbbaker/68250459/) · craigbbaker · cake cut
+- [images/000000389249.jpg](https://flickr.com/photos/emrank/4027663747/) · emrank · MU but baseball
+- [images/000000574487.jpg](https://flickr.com/photos/14420602@N08/6116837220/) · jo3hug · DSC_4387
+- [images/000000233588.jpg](https://flickr.com/photos/jfjwak/9059062630/) · jfjwak · Tarefa complexa
+- [images/000000444953.jpg](https://flickr.com/photos/revanta/2841995430/) · Revanta · usopen2008 005
+- [images/000000294908.jpg](https://flickr.com/photos/alastairvance/5002153820/) · alastairvance · Playing baseball with Katie.
+- [images/000000415613.jpg](https://flickr.com/photos/weeklydig/7181904844/) · weeklydig · The Dining Car, Sandwich
+- [images/000000453552.jpg](https://flickr.com/photos/slgc/8517000734/) · slgckgc · Cutting the Cake
+- [images/000000110794.jpg](https://flickr.com/photos/livepine/8423086049/) · livepine · 午间休息 / Lunch break
+- [images/000000404373.jpg](https://flickr.com/photos/euacreditava/2925150395/) · CassiaA · DSC02828
+- [images/000000298262.jpg](https://flickr.com/photos/editor/7140313057/) · Editor B · Two Umbrellas
+- [images/000000016599.jpg](https://flickr.com/photos/oatsy40/9610515646/) · oatsy40 · Clock Tower
+- [images/000000576012.jpg](https://flickr.com/photos/ed_webster/8733506196/) · interbeat · RM188 outside Slough Bus Station on Slough Running Day 2013
+- [images/000000194097.jpg](https://flickr.com/photos/dalegillard/2059482102/) · Dale Gillard · Cutting cake cuddling Connor
+- [images/000000498134.jpg](https://flickr.com/photos/dylan20/8436818728/) · dtweney · Lt. Barclay, keyboard dog
+- [images/000000184980.jpg](https://flickr.com/photos/davidwilson1949/7422233092/) · davidwilson1949 · 20010303 22 Muni PCC, Market St. @ McAllister St., San Francisco
+- [images/000000125746.jpg](https://flickr.com/photos/1-25_sbct/8652776701/) · 1 Stryker Brigade Combat Team Arctic Wolves · cutting the cake (2)
+- [images/000000514826.jpg](https://flickr.com/photos/khouri/6179115649/) · Michael Cory · John looking at his phone
+- [images/000000542915.jpg](https://flickr.com/photos/usdagov/7537503078/) · USDAgov · 20120628-OSEC-AS-0067
+- [images/000000330507.jpg](https://flickr.com/photos/matthewfane/8311090845/) · cabancreative · Cutting the cake
+- [images/000000220793.jpg](https://flickr.com/photos/97615656@N04/9538254041/) · sd_gran_fondo · Breakfast line
+- [images/000000243792.jpg](https://flickr.com/photos/foshie/141490412/) · foshie · Elephant in the Mall
+- [images/000000451038.jpg](https://flickr.com/photos/fir3wir3d/144515976/) · firewired · apple2
+- [images/000000128838.jpg](https://flickr.com/photos/icanchangethisright/2536658501/) · bradleygee · making musics
+- [images/000000127450.jpg](https://flickr.com/photos/eklem/4946003210/) · Espen Klem · Bossle Hell Drivers, Hvide Sande
+- [images/000000399392.jpg](https://flickr.com/photos/11553519@N03/10099434366/) · Pictures from Paulien Osse · kitchen - chef -
+- [images/000000271759.jpg](https://flickr.com/photos/davidberkowitz/8566712532/) · David Berkowitz · Baking apple cake with grandmom
+- [images/000000502963.jpg](https://flickr.com/photos/37553027@N02/8739899228/) · lucyrfisher · Umbrellas, rain, Pret a Manger
+- [images/000000429985.jpg](https://flickr.com/photos/bonnieann/7353952248/) · bonniecainwood · DSC_0735
+- [images/000000369726.jpg](https://flickr.com/photos/usdagov/8542987036/) · USDAgov · 20130308-FNS-LSC-0121
+- [images/000000450026.jpg](https://flickr.com/photos/perspective/70481294/) · Elvert Barnes · 36.Skate.Freedom.WDC.4dec05
+- [images/000000352892.jpg](https://flickr.com/photos/cletch/7480522634/) · cletch · Hillary & Ryan June 30, 2012
+- [images/000000176571.jpg](https://flickr.com/photos/drabikpany/9949851724/) · DrabikPany · Zgromadzeni na zewnątrz Kościoła św. Piotra i Pawła
+- [images/000000164389.jpg](https://flickr.com/photos/kamsky/9488357610/) · kamsky · Nehru trophy boat race, Alleppey
+- [images/000000094392.jpg](https://flickr.com/photos/56907178@N08/7180807843/) · Feelin' Kinda Blue · Michael Pericht - June 5, 2012
+- [images/000000071244.jpg](https://flickr.com/photos/stu_dio/4361800009/) · stu_dio · iona and pizza
+- [images/000000170178.jpg](https://flickr.com/photos/egfocus/7885993400/) · EG Focus · Chilangos prep in the open kitchen
+- [images/000000275211.jpg](https://flickr.com/photos/ktylerconk/3383079123/) · Kathleen Tyler Conklin · Hot Dog Cart on Fifth Ave
+- [images/000000449657.jpg](https://flickr.com/photos/galfred/42748479/) · Gail Frederick · P8260005-Umbrellas - Hampton Beach, NH
+- [images/000000418056.jpg](https://flickr.com/photos/misschatter/8078783792/) · MissChatter · 3RD_6539
+- [images/000000316826.jpg](https://flickr.com/photos/portofsandiego/7777282856/) · Port of San Diego · Dole Fresh Fruit at Tenth Avenue Marine Terminal
+- [images/000000005715.jpg](https://flickr.com/photos/dcoetzee/3673536621/) · Chiara Coetzee · Man with umbrella in yellow dress in Gay Pride Parade
+- [images/000000048759.jpg](https://flickr.com/photos/joshuadf/4150504250/) · joshuadf · 66-and-slu-trolley
+- [images/000000257788.jpg](https://flickr.com/photos/usfwshq/8616257291/) · USFWS Headquarters · Karl Haller and cake
+- [images/000000509589.jpg](https://flickr.com/photos/jameskarlbuck/5914344973/) · James Buck · IMG_5759.jpg
+- [images/000000064909.jpg](https://flickr.com/photos/mhoman/7163650829/) · Michael Homan · Chef Who Dat's Kitchen
+- [images/000000491638.jpg](https://flickr.com/photos/mlevisay/8402408906/) · Mark F. Levisay · DSC_6038ed
+- [images/000000323100.jpg](https://flickr.com/photos/viucsr/9519806613/) · VIUDeepBay · Doug FIsher Evening dinner and lecture 13.08.09
+- [images/000000117781.jpg](https://flickr.com/photos/hellon_earth/499036882/) · HellonEarth2006 · Floating Market, Damnoen Saduak
+- [images/000000195978.jpg](https://flickr.com/photos/fdiotalevi/2521988568/) · --Filippo-- · Arag World Team Cup - Potito Starace and Simone Bolelli
+- [images/000000559454.jpg](https://flickr.com/photos/figgenhoffer/2822134407/) · D.C.Atty · knife for cake and death
+- [images/000000495064.jpg](https://flickr.com/photos/28705377@N04/3860414405/) · John Pavelka · River Scene
+- [images/000000037931.jpg](https://flickr.com/photos/usarmyeurope_images/5433620898/) · U.S. Army Europe · Installation Management Command-Europe/ U.S. Army Europe Culinary Arts Team
+- [images/000000383703.jpg](https://flickr.com/photos/dccentralkitchen/7598799582/) · DC Central Kitchen · DSC02783
+- [images/000000570643.jpg](https://flickr.com/photos/sebilden/9441154323/) · sebilden · Mom having lunch at Läckö Strand
+- [images/000000519852.jpg](https://flickr.com/photos/44282411@N04/7610186624/) · LearningLark · Digging In
+- [images/000000488682.jpg](https://flickr.com/photos/1-25_sbct/8653877314/) · 1 Stryker Brigade Combat Team Arctic Wolves · cutting the cake
+- [images/000000065557.jpg](https://flickr.com/photos/lidocaineus/9145001174/) · mootown · Baking Perspective
+- [images/000000359876.jpg](https://flickr.com/photos/neilinglis/9492258389/) · neil.inglis · Cake cutting
+- [images/000000498295.jpg](https://flickr.com/photos/allkindsofnew/9807641103/) · All Kinds of New · Ana III
+- [images/000000505375.jpg](https://flickr.com/photos/smichesmoche/7938457538/) · Mark Pauls · Cake
+- [images/000000084550.jpg](https://flickr.com/photos/veritatem/381347422/) · veritatem · cell phone
+- [images/000000482589.jpg](https://flickr.com/photos/quoo/18375849/) · quoo · strange cat 1
+- [images/000000491400.jpg](https://flickr.com/photos/nseika/6178620384/) · nSeika · Hiding from the sun
+- [images/000000218569.jpg](https://flickr.com/photos/europedistrict/6886425119/) · USACE Europe District · USACE division visit to Europe District coincides with German Fasching celebrations
+- [images/000000113521.jpg](https://flickr.com/photos/nseika/5173729681/) · nSeika · P1050395.jpg
+- [images/000000193565.jpg](https://flickr.com/photos/cezzie901/5752598175/) · cezzie901 · Dan & his pizza
+- [images/000000489440.jpg](https://flickr.com/photos/army_arch/3276864837/) · ArchiTexty · Pitchers and Catcher Report Today (for the most part)
+- [images/000000558234.jpg](https://flickr.com/photos/consumerist/614357855/) · Consumerist Dot Com · Cutting the Cake 3
+- [images/000000385913.jpg](https://flickr.com/photos/ftmeade/8165024470/) · USAGFortMeade · Central Personnel Clearance Facility holds final celebration
+- [images/000000406518.jpg](https://flickr.com/photos/usdagov/6283061098/) · USDAgov · 20111025-FNS-RBN-1963
+- [images/000000389932.jpg](https://flickr.com/photos/southbeachcars/9108412711/) · Phillip Pessar · 3rd Annual Overtown Arts Festival
+- [images/000000371564.jpg](https://flickr.com/photos/kidperez/3581643804/) · kidperez · Sunday... Rainy Sunday
+- [images/000000490035.jpg](https://flickr.com/photos/glenbledsoe/5971840127/) · Glen Bledsoe · Gearcon_0408 The Umbrella
+- [images/000000432444.jpg](https://flickr.com/photos/stil_epsilon/6694205941/) · still.epsilon · Bathing with the elephants 1
+- [images/000000483048.jpg](https://flickr.com/photos/von_hedwig/4366008378/) · Steampunk Family the von Hedwigs · P. Phineas von Hedwig, Man of Action
+- [images/000000413160.jpg](https://flickr.com/photos/wippetywu/8386777585/) · wippetywu · bananas and white chocolate
+- [images/000000524522.jpg](https://flickr.com/photos/tedkerwin/3465076112/) · tedkerwin · Rajai Davis
+- [images/000000350447.jpg](https://flickr.com/photos/cocca/297638421/) · Nigel Wilson · Wimbledon0030 copy
+- [images/000000431972.jpg](https://flickr.com/photos/icanchangethisright/4099239437/) · bradleygee · a cut watermelon
+- [images/000000176265.jpg](https://flickr.com/photos/infrogmation/7317455250/) · Infrogmation · PJs Party Maple Street 1 June 2012 Knife at Ready
+- [images/000000210010.jpg](https://flickr.com/photos/us_mission_uganda/5912156932/) · U.S. Embassy Uganda · Chargé d'Affaires to the Republic of Uganda, Virginia M. Blaser cuts the 235th Independence Anniversary Cake.
+- [images/000000152326.jpg](https://flickr.com/photos/78428166@N00/9285201667/) · Tobyotter · Cutting The Cake
+- [images/000000223892.jpg](https://flickr.com/photos/pat_ossa/5457923646/) · momentcaptured1 · at the Comfenalco Hotel
